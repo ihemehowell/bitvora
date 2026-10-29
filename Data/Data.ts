@@ -423,16 +423,16 @@ export const GOOGLE_REVIEWS_URL = '';
 
 export const team: TeamMember[] = [
   {
-    name: 'Agba Loveth',
-    role: 'Founder & CEO',
-    bio: 'Visionary leader with 5 years in web development and digital strategy.',
-    image: oma,
-  },
-  {
     name: 'Howell Iheme',
-    role: 'Co-Founder & Lead Developer',
+    role: 'Founder & CEO',
     bio: 'Front-end developer with 5 years of experience in web development.',
     image: howell,
+  },
+  {
+    name: 'Agba Loveth',
+    role: 'Co-Founder',
+    bio: 'Visionary leader with 5 years in web development and digital strategy.',
+    image: oma,
   },
 ];
 
