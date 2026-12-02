@@ -2,6 +2,7 @@ import {
   HeroSection,
   StoresLadder,
   WorkMarquee,
+  HappyClientsSection,
   ServicesSection,
   WhyChooseUsSection,
   PortfolioSection,
@@ -15,6 +16,7 @@ export default function HomeClient() {
       <HeroSection />
       <StoresLadder />
       <WorkMarquee />
+      <HappyClientsSection />
       <ServicesSection />
       <WhyChooseUsSection />
       <PortfolioSection />

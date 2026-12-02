@@ -9,7 +9,7 @@ import { portfolioProjects, STORES_URL } from "@/Data/Data";
 const blur = (img: unknown) => (typeof img === "string" ? "empty" : "blur");
 
 // Screenshots shown in the hero stack (front → back)
-const showcase = [portfolioProjects[1], portfolioProjects[0], portfolioProjects[4]].filter(Boolean);
+const showcase = [portfolioProjects[4], portfolioProjects[3], portfolioProjects[5]].filter(Boolean);
 
 function BrowserFrame({ url, children }: { url: string; children: React.ReactNode }) {
   return (
@@ -50,7 +50,7 @@ export default function HeroSection() {
                   className="group inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border mb-6 no-underline hover:border-primary/60 transition-colors"
               >
                 <span className="w-2 h-2 bg-primary rounded-full" />
-                <span className="text-sm font-semibold text-primary">New: Bitvora Stores launches 1 November</span>
+                <span className="text-sm font-semibold text-primary">New: Bitvora Stores is live. Start your online store in minutes </span>
                 <ArrowRight size={14} className="text-primary group-hover:translate-x-0.5 transition-transform" aria-hidden />
               </motion.a>
 
@@ -88,7 +88,7 @@ export default function HeroSection() {
                   { value: "Lagos", label: "Built locally for African SMEs" },
                 ].map((stat) => (
                     <div key={stat.label} className="flex flex-col-reverse">
-                      <dt className="text-muted-foreground text-sm">{stat.label}</dt>
+                      <dt className="text-muted-foreground text-[12px]">{stat.label}</dt>
                       <dd className="text-2xl font-bold text-primary">{stat.value}</dd>
                     </div>
                 ))}
@@ -156,7 +156,7 @@ export default function HeroSection() {
                 </div>
               </div>
 
-              <div className="absolute top-2 right-2 bg-card px-4 py-2 rounded-full border border-border shadow-xl z-10">
+              <div className="absolute -top-24 right-2 bg-transparent px-7 py-1.5 rounded-full border border-border shadow-xl z-10">
                 <span className="text-primary text-sm font-medium mono">Next.js + Tailwind</span>
               </div>
             </motion.div>

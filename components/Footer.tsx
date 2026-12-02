@@ -88,8 +88,8 @@ export function Footer() {
             <h2 className="text-foreground font-semibold mb-6">Contact</h2>
             <ul className="space-y-3 text-sm">
               <li>
-                <a href="mailto:info@bitvoratech.com" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
-                  <Mail size={16} aria-hidden /> info@bitvoratech.com
+                <a href="mailto:help@bitvoratech.com" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
+                  <Mail size={16} aria-hidden /> help@bitvoratech.com
                 </a>
               </li>
               <li>

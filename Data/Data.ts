@@ -30,7 +30,7 @@ import {
 import { StaticImageData } from "next/image";
 
 import { oma, howell, } from '../assets/team';
-import { project1, project2, project3, project4, project5, project6, project7} from '../assets/portfolio';
+import { project1, project2, project3, project4, project5, project6, project7, project8,project9} from '../assets/portfolio';
 import { IconBrandWhatsapp, IconBrandGithub, IconBrandLinkedinFilled, IconBrandInstagram, IconBrandFacebook } from "@tabler/icons-react";
 
 // ============================================
@@ -58,6 +58,14 @@ export interface Project {
   tags: string[];
   image: string | StaticImageData;
   href: string;
+  /** 'client' only for live sites on the client's own domain, shown with permission */
+  kind: 'client' | 'concept';
+}
+
+export interface HappyClient {
+  name: string;
+  logo: string | StaticImageData;
+  logoBackground?: 'dark' | 'light';
 }
 
 export interface Testimonial {
@@ -136,6 +144,16 @@ export interface ContactInfo {
   value: string;
   link: string;
 }
+
+// ── Add to Data.ts, below STORES_URL / STORES_DEMO_URL ──────────
+
+export interface DemoStore {
+  name: string;
+  niche: string;
+  href: string;
+}
+
+
 
 // ============================================
 // NAVIGATION
@@ -297,23 +315,24 @@ export const portfolioProjects: Project[] = [
     tags: ["Design", "Development", "Landing Page"],
     image: project1,
     href: 'https://mekprint.vercel.app/',
+    kind: 'client'
   },
-  {
-    id: 2,
-    title: "iPhone eCommerce Store",
-    category: "eCommerce",
-    tags: ["eCommerce", "UI/UX"],
-    image: project2,
-    href: 'https://applestore-07.vercel.app/',
-  },
-  {
-    id: 3,
-    title: "SkyCast Weather Webapp",
-    category: "WebApps",
-    tags: ["WebApp", "API Integration", "React", "TailwindCSS"],
-    image: project3,
-    href: 'https://weather-app-7e7q.onrender.com',
-  },
+  // {
+  //   id: 2,
+  //   title: "iPhone eCommerce Store",
+  //   category: "eCommerce",
+  //   tags: ["eCommerce", "UI/UX"],
+  //   image: project2,
+  //   href: 'https://applestore-07.vercel.app/',
+  // },
+  // {
+  //   id: 3,
+  //   title: "SkyCast Weather Webapp",
+  //   category: "WebApps",
+  //   tags: ["WebApp", "API Integration", "React", "TailwindCSS"],
+  //   image: project3,
+  //   href: 'https://weather-app-7e7q.onrender.com',
+  // },
   {
     id: 4,
     title: "Sir T",
@@ -321,6 +340,7 @@ export const portfolioProjects: Project[] = [
     tags: ["Music", "Website"],
     image: project4,
     href: 'https://sir-t.vercel.app/',
+    kind: 'concept'
   },
   {
     id: 5,
@@ -328,7 +348,8 @@ export const portfolioProjects: Project[] = [
     category: "Church Website",
     tags: ["Church", "Website", "UI/UX"],
     image: project5,
-    href: 'https://trinity-house.vercel.app/',
+    href: 'https://trinityhouse.vercel.app/',
+    kind: 'concept'
   },
   {
     id: 6,
@@ -337,6 +358,7 @@ export const portfolioProjects: Project[] = [
     tags: ["Design", "Development", "Landing Page"],
     image: project6,
     href: 'https://bole-boss-beta.vercel.app/',
+    kind: 'client', // live site on client's domain, shown with permission
   },
   {
     id: 7,
@@ -345,13 +367,48 @@ export const portfolioProjects: Project[] = [
     tags: ["Design", "Development", "Dashboard"],
     image: project7,
     href: 'https://ministry-tau.vercel.app/',
+    kind: 'concept',
+  },
+  {
+    id: 8,
+    title: "Encounter Ground",
+    category: "Church Website",
+    tags: ["Design", "Development", "Dashboard, LMS ,Website"],
+    image: project8,
+    href: 'https://www.encounterground.org/',
+    kind: 'client', // live site on client's domain, shown with permission
+  },{
+    id: 9,
+    title: "Invoice Generator",
+    category: "Invoice Generator",
+    tags: ["Design", "Development", "Invoice Generator"],
+    image: project9,
+    href: 'https://invoice-sepia-seven.vercel.app/',
+    kind: 'concept', // concept project, not a live site
   },
 ];
+
+// Data.ts, below portfolioProjects
+export const clientProjectCount = portfolioProjects.filter(p => p.kind === 'client').length;
 
 export const projects: Project[] = portfolioProjects;
 
 // Derived from the projects so every filter has results and no category is missing
 export const portfolioFilters = ['All', ...Array.from(new Set(portfolioProjects.map((p) => p.category)))];
+
+// Add client logo assets here; local images can be imported from assets.
+export const happyClients: HappyClient[] = [
+  {
+    name: 'Encounter Ground',
+    logo: '/client-logos/lockup-light.png',
+    logoBackground: 'dark',
+  },
+  {
+    name: 'Beth-El Institute of the Supernatural',
+    logo: '/client-logos/beth-el-wordmark.png',
+    logoBackground: 'light',
+  },
+];
 
 // ============================================
 // WHY CHOOSE US
@@ -628,6 +685,22 @@ export const STORES_URL = 'https://stores.bitvoratech.com';
 export const STORES_DEMO_URL = 'https://shop.bitvoratech.com/demo-store';
 export const STORES_APP_URL = 'https://app.bitvoratech.com';
 
+export const featuredProduct = {
+  label: 'Our product',
+  name: 'Bitvora Stores',
+  // Edit this copy to match exactly what the product does today.
+  description:
+    'Our own storefront builder for Nigerian merchants. Try the demo stores to see how a storefront looks and feels, or log in to set up yours.',
+  url: STORES_URL,
+  // These are demo stores, not real merchants, and the page labels them "Demo stores".
+  // If one becomes a real merchant, move it to a separate "Live merchants" list.
+  demoStores: [
+    { name: 'BlackBurns', niche: 'Fashion', href: 'https://shop.bitvoratech.com/demo-store' },
+    { name: 'Veloura & Co', niche: 'Skincare', href: 'https://shop.bitvoratech.com/veloura' },
+    { name: 'Aura Gadgets', niche: 'Electronics', href: 'https://shop.bitvoratech.com/auragadgets' },
+  ] satisfies DemoStore[],
+};
+
 // ============================================
 // CONTACT
 // ============================================
@@ -711,4 +784,19 @@ export const footerLinks = {
     { name: 'Terms of Service', href: '/terms-of-service' },
     { name: 'Cookie Policy', href: '/cookie-policy' },
   ],
-};
+};
+
+const NODE_ENV = (globalThis as typeof globalThis & {
+  process?: { env?: { NODE_ENV?: string } };
+}).process?.env?.NODE_ENV;
+
+if (NODE_ENV && NODE_ENV !== 'production') {
+  const PLATFORM_HOST = /\.(vercel\.app|onrender\.com|netlify\.app|pages\.dev)$/i;
+  portfolioProjects
+    .filter((p) => p.kind === 'client')
+    .forEach((p) => {
+      if (PLATFORM_HOST.test(new URL(p.href).hostname)) {
+        console.warn(`[portfolio] "${p.title}" is tagged client but links to ${p.href}`);
+      }
+    });
+}

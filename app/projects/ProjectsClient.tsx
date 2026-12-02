@@ -1,11 +1,55 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { PortfolioCard } from '@/components/PortfolioCard';
 import { motion, AnimatePresence } from 'framer-motion';
-import { projects, portfolioFilters } from '@/Data/Data';
 import Link from 'next/link';
 import { Search, X, ArrowRight } from 'lucide-react';
+import { projects, portfolioFilters } from '@/Data/Data';
+
+type Project = (typeof projects)[number];
+
+// Client work should live on the client's own domain, not a platform subdomain.
+const PLATFORM_HOST = /\.(vercel\.app|onrender\.com|netlify\.app|pages\.dev)$/i;
+function ProjectGrid({
+  items,
+  concept = false,
+}: {
+  items: Project[];
+  concept?: boolean;
+}) {
+  return (
+    <motion.div layout className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <AnimatePresence mode="popLayout">
+        {items.map((project, index) => (
+          <motion.div
+            key={project.id}
+            layout
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 8 }}
+            transition={{ delay: index * 0.06 }}
+            className="relative"
+          >
+            <Link
+              href={project.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${project.title}${concept ? ' (concept)' : ''} (opens in a new tab)`}
+            >
+              <PortfolioCard {...project} index={index} />
+            </Link>
+            {concept && (
+              <span className="absolute top-3 left-3 z-10 rounded-full border border-border bg-card/90 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur">
+                Concept
+              </span>
+            )}
+          </motion.div>
+        ))}
+      </AnimatePresence>
+    </motion.div>
+  );
+}
 
 export default function ProjectsClient() {
   const [activeFilter, setActiveFilter] = useState('All');
@@ -22,12 +66,31 @@ export default function ProjectsClient() {
     });
   }, [activeFilter, query]);
 
+const clientProjects = useMemo(() => filtered.filter(p => p.kind === 'client'), [filtered]);
+  const conceptProjects = useMemo(() => filtered.filter(p => p.kind === 'concept'), [filtered]);
+
+  useEffect(() => {
+    if (process.env.NODE_ENV === 'production') return;
+    projects.filter(p => p.kind === 'client').forEach(p => {
+      try {
+        if (PLATFORM_HOST.test(new URL(p.href).hostname)) {
+          console.warn(
+            `[portfolio] "${p.title}" is tagged as client work but links to ${p.href}. ` +
+              `Point it at the client's own domain or tag it as a concept.`
+          );
+        }
+      } catch {
+        /* relative or invalid href: ignore */
+      }
+    });
+  }, []);
+
   return (
       <div className="min-h-screen">
 
         {/* ── Hero ── */}
         <section className="pt-16 pb-12 relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-linear-to-br from-primary/10 via-transparent to-transparent pointer-events-none" />
           <div className="dotted-grid absolute inset-0 pointer-events-none opacity-40" />
           <div className="container mx-auto px-6 relative z-10">
             <motion.div
@@ -39,11 +102,10 @@ export default function ProjectsClient() {
                             Our Portfolio
                         </span>
               <h1 className="text-5xl md:text-[72px] font-bold text-foreground mb-4 leading-none">
-                Work we're<br />
-                <span className="text-primary">proud</span> of
+                Our <span className="text-primary">work</span>
               </h1>
               <p className="text-lg text-muted-foreground max-w-xl justify-end">
-                A selection of projects we've built for clients across industries — from early-stage startups to established enterprises.
+                Selected client work, plus concepts and experiments we build to sharpen our craft.
               </p>
             </motion.div>
           </div>
@@ -60,7 +122,7 @@ export default function ProjectsClient() {
                 transition={{ delay: 0.1 }}
                 className="relative mb-5 max-w-md"
             >
-             
+
               <input
                   type="search"
                   aria-label="Search projects"
@@ -68,7 +130,7 @@ export default function ProjectsClient() {
                   value={query}
                   onChange={e => { setQuery(e.target.value); }}
                   className="w-full h-11 py-2 pl-10 pr-10 rounded-xl border border-border bg-card text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors"
-              /> 
+              />
               <Search aria-hidden className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               {query && (
                   <button
@@ -116,35 +178,43 @@ export default function ProjectsClient() {
           </div>
         </section>
 
-        {/* ── Grid ── */}
-        <section className="py-10 border-t border-border">
-          <div className="container mx-auto px-6">
-            <motion.div layout className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <AnimatePresence mode="popLayout">
-                {filtered.map((project, index) => (
-                    <motion.div
-                        key={project.id}
-                        layout
-                        initial={{ opacity: 0, y: 16 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 8 }}
-                        transition={{ delay: index * 0.06 }}
-                    >
-                      <Link href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} (opens in a new tab)`}>
-                        <PortfolioCard {...project} index={index} />
-                      </Link>
-                    </motion.div>
-                ))}
-              </AnimatePresence>
-            </motion.div>
+        {/* ── Client work ── */}
+        {clientProjects.length > 0 && (
+          <section id="client-work" className="py-10 border-t border-border">
+            <div className="container mx-auto px-6">
+              <div className="mb-8 max-w-2xl">
+                <h2 className="text-3xl font-bold text-foreground mb-2">Client work</h2>
+                <p className="text-muted-foreground">
+                  Live sites we built for clients, shown with their permission.
+                </p>
+              </div>
+              <ProjectGrid items={clientProjects} />
+            </div>
+          </section>
+        )}
 
-            {filtered.length === 0 && (
-                <div className="py-20 text-center text-muted-foreground">
-                  No projects match your search.
-                </div>
-            )}
-          </div>
-        </section>
+        {/* ── Concepts and demos ── */}
+        {conceptProjects.length > 0 && (
+          <section id="concepts" className="py-10 border-t border-border">
+            <div className="container mx-auto px-6">
+              <div className="mb-8 max-w-2xl">
+                <h2 className="text-3xl font-bold text-foreground mb-2">Concepts and demos</h2>
+                <p className="text-muted-foreground">
+                  Practice builds, templates and experiments. These are not client projects.
+                </p>
+              </div>
+              <ProjectGrid items={conceptProjects} concept />
+            </div>
+          </section>
+        )}
+
+        {filtered.length === 0 && (
+          <section className="py-10 border-t border-border">
+            <div className="container mx-auto px-6 py-20 text-center text-muted-foreground">
+              No projects match your search.
+            </div>
+          </section>
+        )}
 
         {/* ── CTA ── */}
         <section className="py-16 border-t border-border">
@@ -155,13 +225,13 @@ export default function ProjectsClient() {
                 viewport={{ once: true }}
                 className="rounded-3xl border border-border bg-card relative overflow-hidden p-10 md:p-16 flex flex-col md:flex-row md:items-center md:justify-between gap-8"
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute inset-0 bg-linear-to-br from-primary/10 via-transparent to-transparent pointer-events-none" />
               <div className="relative">
                 <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-3">
-                  Like what you see? 
+                  Like what you see?
                 </h2>
                 <p className="text-muted-foreground max-w-md">
-                  Let's build something you're proud of. Tell us about your project and we'll take it from there.
+                  Let&apos;s build something you&apos;re proud of. Tell us about your project and we&apos;ll take it from there.
                 </p>
               </div>
               <div className="relative flex flex-wrap gap-3 shrink-0">
