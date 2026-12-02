@@ -85,6 +85,13 @@ export interface TeamMember {
   role: string;
   bio: string;
   image: StaticImageData | string;
+  socials?: {
+    linkedin?: string;
+    github?: string;
+    instagram?: string;
+    x?: string;
+    website?: string;
+  };
 }
 
 export interface Value {
@@ -482,14 +489,29 @@ export const team: TeamMember[] = [
   {
     name: 'Howell Iheme',
     role: 'Founder & CEO',
-    bio: 'Front-end developer with 5 years of experience in web development.',
+    bio: 'Founder and lead developer at Bitvoratech. Builds fast, modern websites and web apps with Next.js and TypeScript, from design through deployment, for businesses across Nigeria.',
     image: howell,
+   
+    socials: {
+      linkedin: 'https://linkedin.com/in/howelldevs',
+      github: 'https://github.com/ihemehowell',
+      instagram: 'https://instagram.com/howelldevs',
+      x: 'https://x.com/Howell_Devs',
+      website: 'https://howelldevs.com.ng',
+    },
   },
   {
     name: 'Agba Loveth',
     role: 'Co-Founder',
-    bio: 'Visionary leader with 5 years in web development and digital strategy.',
+    bio: 'Co-founder of Bitvoratech, working with clients to turn their goals into a clear plan and a site that delivers.',
     image: oma,
+    socials: {
+      linkedin: 'https://linkedin.com/in/agbaloveth',
+      github: 'https://github.com/agbaloveth',
+      instagram: 'https://instagram.com/agbaloveth',
+      x: 'https://x.com/agbaloveth',
+      website: 'https://agbaloveth.com.ng',
+    },
   },
 ];
 

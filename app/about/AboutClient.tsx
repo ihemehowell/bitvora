@@ -27,7 +27,7 @@ export default function AboutClient() {
                 Building Digital <span className="gradient-text">Excellence</span> Since 2025
               </h1>
               <p className="text-muted-foreground text-lg">
-                We're a team of passionate designers and developers dedicated to creating exceptional digital experiences
+                We&apos;re a team of passionate designers and developers dedicated to creating exceptional digital experiences
               </p>
             </motion.div>
           </div>
@@ -45,7 +45,7 @@ export default function AboutClient() {
               >
                 <div className="relative rounded-2xl overflow-hidden border border-primary/10">
                   <Image
-                      src="/about.jpg"
+                      src="/assets/about.jpg"
                       alt="Our Team"
                       className="w-full object-cover"
                       width={500}
@@ -175,7 +175,7 @@ export default function AboutClient() {
               </h2>
             </motion.div>
 
-            <div className="flex gap-8 justify-between items-center">
+            <div className="flex flex-wrap justify-center gap-20">
               {team.map((member, index) => (
                   <TeamMember key={index} {...member} index={index} />
               ))}
